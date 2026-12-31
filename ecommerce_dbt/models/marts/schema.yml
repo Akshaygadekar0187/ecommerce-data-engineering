@@ -1,0 +1,97 @@
+
+version: 2
+
+models:
+
+  - name: dim_customers
+    description: >
+      Customer dimension table containing customer information.
+      Used to analyze customer behavior and connect orders
+      with individual customers.
+
+    columns:
+      - name: customer_key
+        description: >
+          Unique surrogate key generated for each customer.
+        data_tests:
+          - not_null
+          - unique
+
+      - name: customer_id
+        description: >
+          Original business identifier of the customer.
+        data_tests:
+          - not_null
+          - unique
+
+  - name: dim_products
+    description: >
+      Product dimension containing product information.
+      Used for product-level reporting and sales analysis.
+
+    columns:
+      - name: product_key
+        description: >
+          Unique surrogate key for each product.
+        data_tests:
+          - not_null
+          - unique
+
+      - name: product_id
+        description: >
+          Original business identifier of the product.
+        data_tests:
+          - not_null
+          - unique
+
+  - name: fact_orders
+    description: >
+      Order-level fact table containing transactional order data.
+      Used to analyze revenue, customer orders and order performance.
+
+    columns:
+      - name: order_id
+        description: >
+          Unique identifier of an individual order.
+        data_tests:
+          - not_null
+          - unique
+
+      - name: customer_key
+        description: >
+          Foreign key referencing the customer dimension.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_key
+
+  - name: fact_order_items
+    description: >
+      Order-product level fact table containing individual
+      products purchased within each order.
+
+    columns:
+      - name: order_id
+        description: >
+          Identifier of the order associated with this item.
+        data_tests:
+          - not_null
+
+      - name: product_key
+        description: >
+          Foreign key referencing the product dimension.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_products')
+                field: product_key
+
+      - name: quantity
+        description: >
+          Number of units of the product purchased.
+        data_tests:
+          - not_null
+

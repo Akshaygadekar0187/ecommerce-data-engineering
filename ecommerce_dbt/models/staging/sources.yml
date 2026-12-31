@@ -1,0 +1,37 @@
+
+version: 2
+
+sources:
+  - name: silver
+    description: >
+      Curated Silver layer containing cleaned
+      and validated ecommerce Parquet datasets.
+
+    schema: main
+
+    tables:
+      - name: silver_orders_source
+        description: >
+          Cleaned order transactions from the Silver lake.
+        columns:
+          - name: order_id
+            description: Unique order identifier.
+          - name: customer_id
+            description: Customer business identifier.
+          - name: order_total
+            description: Total monetary value of the order.
+
+      - name: silver_order_items_source
+        description: >
+          Cleaned order item transactions from the Silver lake.
+        columns:
+          - name: order_id
+            description: Associated order identifier.
+          - name: product_id
+            description: Product business identifier.
+          - name: quantity
+            description: Number of products purchased.
+          - name: unit_price
+            description: Price per unit.
+          - name: line_total
+            description: Total value of the order item.

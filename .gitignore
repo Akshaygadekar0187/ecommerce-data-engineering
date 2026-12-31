@@ -1,0 +1,48 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+airflow_venv/
+.pytest_cache/
+
+# Logs
+logs/
+*.log
+
+# Local databases
+*.duckdb
+*.duckdb.wal
+*.db
+*.sqlite
+*.sqlite3
+
+# Generated data
+*.parquet
+*.snappy
+
+# Generated storage
+storage/bronze/
+storage/lake/
+
+# dbt generated files
+ecommerce_dbt/target/
+ecommerce_dbt/logs/
+ecommerce_dbt/dbt_packages/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+**/.vscode/
